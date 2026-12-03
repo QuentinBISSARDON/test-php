@@ -1,8 +1,21 @@
 <?php
 include 'config.php';
-include_once 'donnees.php';
 include_once 'calculs.php';
 include_once 'partials/header.php';
+
+$livres = require 'donnees.php';
+
+$nbExemplaires = 0;
+$valeurTotale = 0;
+$sommeHT = 0;
+
+foreach ($livres as $livre) {
+    $nbExemplaires += $livre['stock'];
+    $valeurTotale += $livre['prixHT'] * (1 + TVA) * $livre['stock'];
+    $sommeHT += $livre['prixHT'];
+}
+
+$prixMoyenHT = $sommeHT / count($livres);
 ?>
 
 <!DOCTYPE html>
@@ -24,27 +37,19 @@ include_once 'partials/header.php';
             </tr>
         </thead>
         <tbody>
-            <tr>
-                <td><?= $titre1 ?></td>
-                <td><?= number_format($prixHT1, 2, ',', ' ') ?> €</td>
-                <td><?= number_format($prixTTC1, 2, ',', ' ') ?> €</td>
-                <td><?= $stock1 ?></td>
-                <td><?= number_format($valeur1, 2, ',', ' ') ?> €</td>
-            </tr>
-            <tr>
-                <td><?= $titre2 ?></td>
-                <td><?= number_format($prixHT2, 2, ',', ' ') ?> €</td>
-                <td><?= number_format($prixTTC2, 2, ',', ' ') ?> €</td>
-                <td><?= $stock2 ?></td>
-                <td><?= number_format($valeur2, 2, ',', ' ') ?> €</td>
-            </tr>
-            <tr>
-                <td><?= $titre3 ?></td>
-                <td><?= number_format($prixHT3, 2, ',', ' ') ?> €</td>
-                <td><?= number_format($prixTTC3, 2, ',', ' ') ?> €</td>
-                <td><?= $stock3 ?></td>
-                <td><?= number_format($valeur3, 2, ',', ' ') ?> €</td>
-            </tr>
+            <?php foreach ($livres as $livre): ?>
+                <?php
+                $prixTTC = $livre['prixHT'] * (1 + TVA);
+                $valeur = $prixTTC * $livre['stock'];
+                ?>
+                <tr>
+                    <td><?= htmlspecialchars($livre['titre']) ?></td>
+                    <td><?= number_format($livre['prixHT'], 2, ',', ' ') ?> €</td>
+                    <td><?= number_format($prixTTC, 2, ',', ' ') ?> €</td>
+                    <td><?= $livre['stock'] ?></td>
+                    <td><?= number_format($valeur, 2, ',', ' ') ?> €</td>
+                </tr>
+            <?php endforeach; ?>
         </tbody>
         <tfoot>
             <tr>

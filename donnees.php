@@ -1,17 +1,14 @@
 <?php
-$titre1 = 'Le Petit Prince';
-$auteur1 = 'Antoine de Saint-Exupéry';
-$annee1 = 1943;
-$prixHT1 = 7.90;
-$stock1 = 12;
-$titre2 = "L'étranger";
-$auteur2 = 'Albert Camus';
-$annee2 = 1942;
-$prixHT2 = 6.60;
-$stock2 = 8;
-$titre3 = 'Germinal';
-$auteur3 = 'Emile Zola';
-$annee3 = 1885;
-$prixHT3 = 5.50;
-$stock3 = 5;
-?>
+
+return [
+    ['id' => 1, 'titre' => 'Le Petit Prince', 'auteur' => 'Antoine de Saint-Exupéry',
+     'annee' => 1943, 'prixHT' => 7.90, 'stock' => 12, 'note' => 5],
+    ['id' => 2, 'titre' => "L'Étranger", 'auteur' => 'Albert Camus',
+     'annee' => 1942, 'prixHT' => 6.60, 'stock' => 8, 'note' => 4],
+    ['id' => 3, 'titre' => 'Germinal', 'auteur' => 'Émile Zola',
+     'annee' => 1885, 'prixHT' => 8.40, 'stock' => 6, 'note' => 5],
+    ['id' => 4, 'titre' => 'Les Misérables', 'auteur' => 'Victor Hugo',
+     'annee' => 1862, 'prixHT' => 11.50, 'stock' => 4, 'note' => 5],
+    ['id' => 5, 'titre' => 'Bel-Ami', 'auteur' => 'Guy de Maupassant',
+     'annee' => 1885, 'prixHT' => 5.90, 'stock' => 10, 'note' => 4],
+];
