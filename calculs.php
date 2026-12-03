@@ -10,7 +10,7 @@ $valeur1 = $prixTTC1 * $stock1;
 $valeur2 = $prixTTC2 * $stock2;
 $valeur3 = $prixTTC3 * $stock3;
 
-$valeurTotale = $valeur1 + $valeur2 + $valeur3;
+$valeurTotale = number_format(((float)$valeur1 + $valeur2 + $valeur3), 2, '.', '');
 $nbExemplaires = $stock1 + $stock2 + $stock3;
-$prixMoyenHT = ($prixHT1 + $prixHT2 + $prixHT3) / 3;
+$prixMoyenHT = number_format((((float)$prixHT1 + $prixHT2 + $prixHT3) / 3), 2, '.', '');
 ?>

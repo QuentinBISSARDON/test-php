@@ -15,10 +15,6 @@ require 'donnees.php';
 </head>
 <body>
     <h2> <?= NOM_SITE ?></h2>
-    <p><?= $info1 ?></p>
-    <p><?= $info2 ?></p>
-    <p><?= $info3 ?></p>
-    <p>TVA appliquée : <?= TVA * 100 ?> %</p>
     <p>Page générée par PHP <?= PHP_VERSION ?></p>
     <p class="pied">&copy; <?= date('Y') ?> - <?= NOM_SITE ?></p>
 </body>
