@@ -1,8 +1,11 @@
 <?php
 const NOM_SITE = 'Ma bibliothèque';
 const TVA = 0.055;
+$ligne1 = $titre . ' - ' . $auteur . ' ( ' . $annee . ' ( ';
+$ligne2 = "$titre - $auteur (annee)";
+$resume = "Un pilote échoué dans le désert rencontre un jeune prince.";
 $titre = 'Le petit prince';
-$auteur = 'Antoine de Saint-exupery';
+$auteur = 'Antoine de Saint-éxupery';
 $annee = 1943;
 $prixHT = 7.9;
 $disponible = true;
@@ -21,5 +24,9 @@ $disponible = true;
     <p>Auteur : <?= $auteur ?> - publié en <?= $annee ?> - <?= $prixHT ?> € HT</p>
     <p>Nous sommes le <?= date('d/m/Y') ?>.</p>
     <p>Page générée par PHP <?= PHP_VERSION ?></p>
+    <p> <?= mb_strtoupper($titre); ?> </p>
+    <p> <?= mb_strlen($titre); ?> </p>
+    <p> <?= mb_substr($resume, 0, 40) . '...'; ?> </p>
+    <p> <?= strlen($auteur), ' / ', mb_strlen($auteur); ?> </p>
 </body>
 </html>
