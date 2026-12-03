@@ -20,6 +20,7 @@ $nbAchetables = (int) floor(40 / $prixTTC);
 <head>
     <meta charset="UTF-8">
     <title><?= NOM_SITE ?></title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <h1> <?= NOM_SITE ?></h1>
